@@ -1343,11 +1343,73 @@
   }
 
   .nh-steps {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .nh-step {
+    padding: 12px 10px 14px;
+    border-radius: 18px;
+  }
+
+  .nh-step-tag {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .nh-hex-badge {
+    width: 70px;
+    height: 78px;
+    margin-bottom: 8px;
+  }
+
+  .nh-hex-glyph {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nh-step h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .nh-step p {
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .nh-recipe-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .nh-recipe-card {
+    border-radius: 18px;
+  }
+
+  .nh-recipe-media {
+    height: 125px;
+  }
+
+  .nh-recipe-body {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .nh-recipe-body h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .nh-recipe-body p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .nh-recipe-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
   }
 
   .nh-reviews-grid {

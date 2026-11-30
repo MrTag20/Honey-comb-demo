@@ -70,7 +70,7 @@ body { margin: 0; color: #fff; font-family: var(--font-sans), ui-sans-serif, sys
 .nc-pollen { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
 
 /* ── glass: every panel sits on the scene as frosted glass ── */
-.nc-nav nav, .nc-basket, .nc-card, .nc-detail {
+.nc-nav nav, .nc-basket, .nc-menu-btn, .nc-mobile-menu, .nc-card, .nc-detail {
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.44) 55%, color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.5)) 100%);
   border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow: 0 24px 60px -22px color-mix(in srgb, var(--ink) 55%, transparent), 0 2px 6px rgba(40, 20, 70, 0.06), inset 0 1px 0 #fff, inset 0 -18px 30px -22px color-mix(in srgb, var(--accent) 45%, transparent);
@@ -88,7 +88,10 @@ body { margin: 0; color: #fff; font-family: var(--font-sans), ui-sans-serif, sys
 .nc-nav nav { display: flex; gap: 6px; padding: 6px; border-radius: 999px; }
 .nc-nav nav a { padding: 8px 16px; border-radius: 999px; transition: background-color 0.3s; }
 @media (hover: hover) { .nc-nav nav a:hover { background: rgba(255, 255, 255, 0.7); } }
+.nc-nav-actions { justify-self: end; display: inline-flex; align-items: center; gap: 8px; }
 .nc-basket { justify-self: end; display: inline-flex; align-items: center; gap: 9px; padding: 8px 8px 8px 18px; border-radius: 999px; }
+.nc-menu-btn { display: none; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 999px; cursor: pointer; }
+.nc-mobile-menu { display: none; }
 .nc-basket span { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; transition: background-color 1s var(--ease); animation: nc-pop 0.5s var(--ease); }
 @keyframes nc-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
 
@@ -184,7 +187,38 @@ body { margin: 0; color: #fff; font-family: var(--font-sans), ui-sans-serif, sys
 @keyframes nc-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* ── narrower screens ── */
-@media (max-width: 1000px) { .nc-nav nav { display: none; } .nc-nav { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1001px) {
+  .nc-brand { font-size: 36px; }
+}
+@media (max-width: 1000px) {
+  .nc-nav nav { display: none; }
+  .nc-nav { grid-template-columns: 1fr 1fr; }
+  .nc-menu-btn { display: grid; }
+  .nc-mobile-menu {
+    position: absolute;
+    z-index: 35;
+    top: 76px;
+    right: clamp(16px, 3.2vw, 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 196px;
+    padding: 8px;
+    border-radius: 22px;
+    animation: nc-up 0.35s var(--ease) backwards;
+  }
+  .nc-mobile-menu a {
+    padding: 10px 16px;
+    border-radius: 999px;
+    color: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.25s;
+  }
+  .nc-mobile-menu a:active { background: rgba(255, 255, 255, 0.7); }
+  @media (hover: hover) { .nc-mobile-menu a:hover { background: rgba(255, 255, 255, 0.7); } }
+}
 @media (max-width: 759px) {
   .necta { --jh: 27svh; --bh: 26svh; }
   .nc-nav { height: 66px; }

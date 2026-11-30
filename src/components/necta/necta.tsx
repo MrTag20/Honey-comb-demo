@@ -56,6 +56,7 @@ export function Necta() {
   const [active, setActive] = useState(0);
   const [previous, setPrevious] = useState(-1);
   const [open, setOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [size, setSize] = useState(0);
   const [qty, setQty] = useState(1);
   const basket = useBasket();
@@ -260,6 +261,13 @@ export function Necta() {
     return () => { window.clearTimeout(t); window.removeEventListener("keydown", esc); };
   }, [open]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [menuOpen]);
+
   /** Clicking the jar gives it a push and startles the bees, then opens (or closes) its notes. */
   const poke = () => {
     if (stage.current?.dataset.swiped) return;
@@ -292,7 +300,7 @@ export function Necta() {
       <div className="nc-worlds" aria-hidden>
         {HONEYS.map((h, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={h.world} src={img(h.world)} alt="" className={i === active ? "is-on" : ""} draggable={false} decoding="async" />
+          <img key={h.world} src={h.world.startsWith("/") ? h.world : img(h.world)} alt="" className={i === active ? "is-on" : ""} draggable={false} decoding="async" />
         ))}
       </div>
 
@@ -344,9 +352,39 @@ export function Necta() {
 
       <header className="nc-nav">
         <a href="#" className="nc-brand" aria-label={`${BRAND.name} home`}>{BRAND.name}</a>
-        <nav aria-label="Main">{NAV.map((n) => <a key={n} href="#">{n}</a>)}</nav>
-        <a href="#" className="nc-basket" aria-label={`Basket, ${basket} items`}>Basket <span key={basket}>{basket}</span></a>
+        <nav aria-label="Main">{NAV.map((n) => <a key={n.label} href={n.href}>{n.label}</a>)}</nav>
+        <div className="nc-nav-actions">
+          <a href="#" className="nc-basket" aria-label={`Basket, ${basket} items`}>Basket <span key={basket}>{basket}</span></a>
+          <button
+            type="button"
+            className="nc-menu-btn"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="nc-mobile-menu"
+            onClick={() => setMenuOpen((m) => !m)}
+          >
+            {menuOpen ? (
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M5 5 L15 15 M15 5 L5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M3.5 5.5 H16.5 M3.5 10 H16.5 M3.5 14.5 H16.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
+          </button>
+        </div>
       </header>
+
+      {menuOpen && (
+        <nav id="nc-mobile-menu" className="nc-mobile-menu" aria-label="Mobile navigation">
+          {NAV.map((n) => (
+            <a key={n.label} href={n.href} onClick={() => setMenuOpen(false)}>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+      )}
 
       {/* the honey in the middle */}
       <div className="nc-card" inert={open}>

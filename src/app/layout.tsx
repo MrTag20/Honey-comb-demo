@@ -7,7 +7,7 @@ const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "sw
 const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["SOFT", "opsz"], variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "NECTA — wild honey, one valley at a time",
+  title: "Honeycomb — wild honey, one valley at a time",
   description: "A product hero where honey floats in on balloons: five jars, each over the fantasy valley its flowers grow in, with pollen in the air and bees on the wing. Built from the SmartDuke Studio prompt.",
 };
 

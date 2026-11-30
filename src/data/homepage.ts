@@ -85,7 +85,7 @@ export const STORY_CONTENT = {
   label: "OUR STORY",
   heading: "A Closer Bond with Nature",
   description:
-    "At NECTA, we work hand-in-hand with nature to bring you pure, high-quality honey from our own sustainably managed hives.",
+    "At Honeycomb, we work hand-in-hand with nature to bring you pure, high-quality honey from our own sustainably managed hives.",
   cta: "Our Story",
   beekeeperImage: "/img/story-beekeeper.jpg",
   blossomImage: "/img/story-bee-blossom.jpg",
@@ -203,11 +203,6 @@ export const REVIEWS: ReviewItem[] = [
   },
 ];
 
-export const FOOTER_NAV = [
-  { label: NAV[0], href: "#products" },
-  { label: NAV[1], href: "#story" },
-  { label: NAV[2], href: "#recipes" },
-  { label: NAV[3], href: "#newsletter" },
-];
+export const FOOTER_NAV = [...NAV];
 
 export const BRAND_INFO = BRAND;
