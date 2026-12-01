@@ -1,6 +1,14 @@
 import { BRAND, HONEYS, NAV, SIZES } from "../config";
 
 const DEMO_IMG_BASE = "https://smartduke.studio/demo/necta/img";
+export const BASE_PATH = "/Honey-comb-demo";
+
+export function withBasePath(src: string): string {
+  if (!src.startsWith("/") || src.startsWith(`${BASE_PATH}/`)) {
+    return src;
+  }
+  return `${BASE_PATH}${src}`;
+}
 
 export type ProductCardItem = {
   id: string;
@@ -47,7 +55,7 @@ export const PRODUCTS: ProductCardItem[] = [
     description: "Light, delicate and smooth.",
     price: 15,
     weight: SIZES[0],
-    image: "/img/jar-acacia.jpg",
+    image: withBasePath("/img/jar-acacia.jpg"),
     blendMultiply: true,
     accent: "#e5a319",
     origin: "Single-origin valley",
@@ -60,7 +68,7 @@ export const PRODUCTS: ProductCardItem[] = [
     description: "Deep, complex and earthy.",
     price: 16,
     weight: SIZES[0],
-    image: "/img/jar-forest.jpg",
+    image: withBasePath("/img/jar-forest.jpg"),
     blendMultiply: true,
     accent: "#9e511e",
     origin: "Woodland canopy",
@@ -87,8 +95,8 @@ export const STORY_CONTENT = {
   description:
     "At Honeycomb, we work hand-in-hand with nature to bring you pure, high-quality honey from our own sustainably managed hives.",
   cta: "Our Story",
-  beekeeperImage: "/img/story-beekeeper.jpg",
-  blossomImage: "/img/story-bee-blossom.jpg",
+  beekeeperImage: withBasePath("/img/story-beekeeper.jpg"),
+  blossomImage: withBasePath("/img/story-bee-blossom.jpg"),
   beeImage: `${DEMO_IMG_BASE}/bit-01.webp`,
   extended: [
     "Every valley in our collection blooms on its own quiet calendar — from April orange groves in Valencia to July lavender on the Valensole plateau and late-August sunflower plains.",
@@ -149,7 +157,7 @@ export const RECIPES: RecipeItem[] = [
     id: "pancakes",
     title: "Honey Pancakes",
     description: "A classic, made better with real honey.",
-    image: "/img/recipe-pancakes.jpg",
+    image: withBasePath("/img/recipe-pancakes.jpg"),
     pairing: `Best with ${HONEYS[2].name} (${HONEYS[2].origin})`,
     tip: "Warm two tablespoons of raw honey gently over a resting stack of buttermilk pancakes with toasted walnuts so the floral aroma blooms without scorching.",
   },
@@ -157,7 +165,7 @@ export const RECIPES: RecipeItem[] = [
     id: "tea",
     title: "Honey Tea",
     description: "A soothing, natural comfort for any day.",
-    image: "/img/recipe-tea.jpg",
+    image: withBasePath("/img/recipe-tea.jpg"),
     pairing: `Best with ${HONEYS[0].name} or ${HONEYS[4].name}`,
     tip: "Let steeped tea cool for two minutes below boiling before stirring in a spoonful of raw honey to preserve delicate enzymes and aromatics.",
   },
@@ -165,7 +173,7 @@ export const RECIPES: RecipeItem[] = [
     id: "yogurt",
     title: "Honey Yogurt Bowl",
     description: "A quick, healthy and delicious treat.",
-    image: "/img/recipe-yogurt.jpg",
+    image: withBasePath("/img/recipe-yogurt.jpg"),
     pairing: `Best with ${HONEYS[1].name} (${HONEYS[1].origin})`,
     tip: "Fold citrusy orange blossom honey over thick strained yogurt, crisp oat granola, and fresh seasonal fruit for bright morning balance.",
   },

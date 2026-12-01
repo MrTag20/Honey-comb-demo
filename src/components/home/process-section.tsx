@@ -1,5 +1,5 @@
 import React from "react";
-import { PROCESS_STEPS } from "../../data/homepage";
+import { PROCESS_STEPS, withBasePath } from "../../data/homepage";
 import { ProcessHexIcon, StepArrow } from "./illustrations";
 
 export function ProcessSection() {
@@ -9,7 +9,7 @@ export function ProcessSection() {
         {/* eslint-disable @next/next/no-img-element */}
         <img src="https://smartduke.studio/demo/necta/img/bit-05.webp" alt="" className="nh-pcloud nh-pcloud--1" />
         <img src="https://smartduke.studio/demo/necta/img/bit-06.webp" alt="" className="nh-pcloud nh-pcloud--2" />
-        <img src="/img/meadow-hills.jpg" alt="" className="nh-meadow-backdrop" />
+        <img src={withBasePath("/img/meadow-hills.jpg")} alt="" className="nh-meadow-backdrop" />
         {/* eslint-enable @next/next/no-img-element */}
         <div className="nh-process-particles">
           <span style={{ ["--px-x" as string]: "14%", ["--px-y" as string]: "22%", ["--px-d" as string]: "0s" }} />

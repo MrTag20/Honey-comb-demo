@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BRAND, HANG, HONEYS, NAV, SIZES } from "../../config";
+import { withBasePath } from "../../data/homepage";
 import { addToBasket, useBasket } from "../../lib/basket";
 import { startPollen, type PollenState } from "./pollen";
 
@@ -300,7 +301,7 @@ export function Necta() {
       <div className="nc-worlds" aria-hidden>
         {HONEYS.map((h, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={h.world} src={h.world.startsWith("/") ? h.world : img(h.world)} alt="" className={i === active ? "is-on" : ""} draggable={false} decoding="async" />
+          <img key={h.world} src={h.world.startsWith("/") ? withBasePath(h.world) : img(h.world)} alt="" className={i === active ? "is-on" : ""} draggable={false} decoding="async" />
         ))}
       </div>
 
